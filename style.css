@@ -1,0 +1,209 @@
+:root {
+    --cm-primary: #0f766e;
+    --cm-bg: #f8fafc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--cm-bg);
+    color: #1f2937;
+}
+
+/* Header */
+
+.cm-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+
+    background: var(--cm-primary);
+    color: white;
+    padding: 1rem;
+}
+
+/* Navigation */
+.cm-nav {
+     background: var(--cm-primary);
+     padding: 0.5rem 1rem;
+}
+
+.cm-nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cm-nav a {
+    color: white;
+    text-decoration: none;
+    display: block; /* giữ dọc */
+    margin: 5px 0;
+}
+
+.cm-nav a:hover {
+    text-decoration: underline;
+}
+
+.cm-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+.cm-card {
+    border: 1px solid #ddd;
+    padding: 1rem;
+    border-radius: 8px;
+    background: white;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.cm-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+}
+
+.cm-hero {
+  background: var(--cm-primary);
+  color: white;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.cm-hero h2 {
+  margin-bottom: 1rem;
+}
+
+.cm-btn {
+  display: inline-block;
+  background: white;
+  color: var(--cm-primary);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.cm-btn:hover {
+  background: #e5e7eb;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cm-table {
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+.cm-table th,
+.cm-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+/* Main layout */
+.cm-main {
+      padding: 1rem;
+}
+
+/* Figure */
+figure {
+    margin: 0;
+}
+
+.cm-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+/* Form */
+form {
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+input, select, textarea {
+    width: 100%;
+    max-width: 24rem;
+    padding: 0.5rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+}
+
+/* Focus */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--cm-primary);
+}
+
+/* Button */
+button {
+    background: var(--cm-primary);
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0d5f5a; /* đậm hơn */
+}
+
+/* Footer */
+footer {
+    background: #f2f2f2;
+    padding: 15px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+@media (min-width: 640px) {
+  .cm-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cm-nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .cm-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cm-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cm-main {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+}
